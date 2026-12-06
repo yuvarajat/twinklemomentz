@@ -204,14 +204,16 @@ button, input, select, textarea { font: inherit; }
   .contact-grid, .location-grid, .service-grid, .pricing-notes { grid-template-columns: minmax(0, 1fr); }
   .hero { min-height: clamp(27rem, 76svh, 42rem); }
   .hero::after { display: none; }
-  .hero-copy { position: relative; align-self: end; padding-block: .75rem 1rem; text-align: right; }
-  .hero-copy::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    inset: -2rem calc(-1 * var(--gutter)) 0;
-    pointer-events: none;
-    background: linear-gradient(0deg, #4d4543f5 0%, #4d4543f0 calc(100% - 2.75rem), #4d454300 100%);
+  .hero-copy { align-self: end; padding-block: .75rem 1rem; text-align: right; }
+  .hero-copy > :is(h1, p), .hero .actions .text-link {
+    text-shadow: 0 1px 3px #2b211be6, 0 0 6px #2b211bb3;
+  }
+  @supports (paint-order: stroke fill) {
+    .hero-copy > :is(h1, p), .hero .actions .text-link {
+      paint-order: stroke fill;
+      -webkit-text-stroke: 2px #3b2b23;
+    }
+    .hero-copy h1 { -webkit-text-stroke-width: 3px; }
   }
   .hero-copy .eyebrow { font-size: .72rem; }
   .hero-copy h1 { font-size: clamp(2.25rem, 8.4vw, 3.4rem); }
