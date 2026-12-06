@@ -85,7 +85,6 @@ button, input, select, textarea { font: inherit; }
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: 1fr auto;
   min-height: clamp(34rem, 79svh, 49rem);
 }
 .hero-media, .hero-media img, .hero-media video, .hero::after { position: absolute; inset: 0; width: 100%; height: 100%; }
@@ -109,17 +108,6 @@ button, input, select, textarea { font: inherit; }
 .actions .button:hover, .pricing-contact .button:hover { background: #f5d479; }
 .hero .text-link:hover { color: var(--gold); }
 .hero :focus-visible, .pricing-hero :focus-visible, .pricing-contact :focus-visible { outline-color: var(--gold); }
-
-.hero-controls { display: flex; justify-content: flex-end; padding-bottom: .95rem; }
-.hero-video-toggle {
-  display: grid; place-items: center; width: 2.9rem; height: 2.9rem;
-  margin-inline-end: 3.3rem; border: 1px solid #fff9; border-radius: 50%;
-  color: var(--white); background: #1b281df0; cursor: pointer;
-}
-.hero-video-toggle:hover { background: #314931; }
-.hero-video-toggle svg { grid-area: 1 / 1; width: 1.25rem; height: 1.25rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.hero-video-toggle .pause-icon, .hero-video-toggle[data-playing] .play-icon { visibility: hidden; }
-.hero-video-toggle[data-playing] .pause-icon { visibility: visible; }
 
 .section-heading { display: flex; justify-content: space-between; flex-wrap: wrap; align-items: end; gap: .6rem 1rem; margin-bottom: clamp(1.35rem, 3.7vw, 2.5rem); }
 .gallery, .service-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(1rem, 2.7vw, 2rem); }
@@ -214,11 +202,23 @@ button, input, select, textarea { font: inherit; }
   .menu-toggle[aria-expanded="true"] + #main-nav { display: grid; }
   #main-nav > a { display: inline-flex; align-items: center; min-height: 2.75rem; padding-inline: .75rem; }
   .contact-grid, .location-grid, .service-grid, .pricing-notes { grid-template-columns: minmax(0, 1fr); }
-  .hero { min-height: clamp(31rem, 76svh, 42rem); }
-  .hero::after {
-    background: linear-gradient(90deg, #15110ee3 0%, #15110e97 68%, #15110e70 100%),
-      linear-gradient(0deg, #15110ec4 0%, #15110e00 29%);
+  .hero { min-height: clamp(27rem, 76svh, 42rem); }
+  .hero::after { display: none; }
+  .hero-copy { position: relative; align-self: end; padding-block: .75rem 1rem; text-align: right; }
+  .hero-copy::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: -2rem calc(-1 * var(--gutter)) 0;
+    pointer-events: none;
+    background: linear-gradient(0deg, #15110ef5 0%, #15110ece calc(100% - 2.75rem), #15110e00 100%);
   }
+  .hero-copy .eyebrow { font-size: .72rem; }
+  .hero-copy h1 { font-size: clamp(2.25rem, 8.4vw, 3.4rem); }
+  .hero-copy p:not(.eyebrow) { max-width: 34ch; margin-inline-start: auto; font-size: .875rem; line-height: 1.45; }
+  .hero .actions { justify-content: flex-end; gap: .35rem .75rem; margin-top: .65rem; }
+  .hero .actions .button { min-height: 2.75rem; padding: .55rem .75rem; font-size: .875rem; }
+  .hero .actions .text-link { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: .875rem; }
   .pricing-nav a { min-height: 2.5rem; }
 }
 
@@ -230,6 +230,10 @@ button, input, select, textarea { font: inherit; }
 @media (max-width: 23rem) {
   h1 { font-size: clamp(2.7rem, 12.5vw, 3.25rem); }
   h2 { font-size: clamp(2.1rem, 10.6vw, 2.45rem); }
+  .hero-copy h1 { font-size: 2rem; }
+  .hero .actions { column-gap: .45rem; }
+  .hero .actions .button, .hero .actions .text-link { font-size: .8125rem; }
+  .hero .actions .button { padding-inline: .4rem; }
   .brand img { width: 2.55rem; height: 2.55rem; }
   .brand small { font-size: .7rem; }
   .form-grid { grid-template-columns: minmax(0, 1fr); }

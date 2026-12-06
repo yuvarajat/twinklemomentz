@@ -55,34 +55,19 @@ const motionAllowed = window.matchMedia('(prefers-reduced-motion: no-preference)
 const heroVideo = document.querySelector('.hero-media video');
 
 if (heroVideo) {
-  const videoButton = document.querySelector('.hero-video-toggle');
+  function startBackground() {
+    if (!motionAllowed.matches || navigator.connection?.saveData) return;
 
-  function updateVideoButton(playing) {
-    videoButton.setAttribute('aria-label', playing ? 'Pause background video' : 'Play background video');
-    videoButton.toggleAttribute('data-playing', playing);
-  }
-
-  function playHeroVideo() {
-    if (!heroVideo.hasAttribute('src')) {
-      heroVideo.src = mobile.matches ? heroVideo.dataset.srcMobile : heroVideo.dataset.src;
-    }
+    heroVideo.src = mobile.matches ? heroVideo.dataset.srcMobile : heroVideo.dataset.src;
     heroVideo.muted = true;
-    heroVideo.play().catch(() => updateVideoButton(!heroVideo.paused));
+    heroVideo.play().catch(() => { heroVideo.hidden = true; });
   }
 
-  videoButton.hidden = false;
-  videoButton.addEventListener('click', () => {
-    if (heroVideo.paused) playHeroVideo();
-    else heroVideo.pause();
-  });
   heroVideo.addEventListener('playing', () => {
     heroVideo.hidden = false;
-    updateVideoButton(true);
   });
-  heroVideo.addEventListener('pause', () => updateVideoButton(false));
   heroVideo.addEventListener('error', () => {
     heroVideo.hidden = true;
-    videoButton.hidden = true;
   });
   motionAllowed.addEventListener('change', event => {
     if (!event.matches) {
@@ -91,13 +76,8 @@ if (heroVideo) {
     }
   });
 
-  if (motionAllowed.matches && !navigator.connection?.saveData) {
-    const startBackground = () => {
-      if (motionAllowed.matches && !heroVideo.hasAttribute('src')) playHeroVideo();
-    };
-    if (document.readyState === 'complete') startBackground();
-    else window.addEventListener('load', startBackground, { once: true });
-  }
+  if (document.readyState === 'complete') startBackground();
+  else window.addEventListener('load', startBackground, { once: true });
 }
 
 if (motionAllowed.matches && 'IntersectionObserver' in window) {
