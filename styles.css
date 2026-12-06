@@ -211,7 +211,7 @@ button, input, select, textarea { font: inherit; }
     z-index: -1;
     inset: -2rem calc(-1 * var(--gutter)) 0;
     pointer-events: none;
-    background: linear-gradient(0deg, #15110ef5 0%, #15110ece calc(100% - 2.75rem), #15110e00 100%);
+    background: linear-gradient(0deg, #4d4543f5 0%, #4d4543f0 calc(100% - 2.75rem), #4d454300 100%);
   }
   .hero-copy .eyebrow { font-size: .72rem; }
   .hero-copy h1 { font-size: clamp(2.25rem, 8.4vw, 3.4rem); }
