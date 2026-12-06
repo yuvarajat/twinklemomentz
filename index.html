@@ -63,21 +63,25 @@
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="hero">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Photography &amp; films in Madurai</p>
-          <h1>Moments that <em>stay with you.</em></h1>
-          <p>Wedding stories, candid portraits and event films by Twinkle Momentz Photography.</p>
-          <div class="actions">
-            <a class="button" href="pricing.html">Explore wedding packages</a>
-            <a class="text-link" href="#work">View portfolio</a>
-          </div>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-media" aria-hidden="true">
+        <img src="assets/hero-poster.webp" width="1280" height="720" alt="" fetchpriority="high">
+        <video data-src="assets/hero-motion.mp4" data-src-mobile="assets/hero-motion-mobile.mp4" muted loop playsinline preload="none" hidden></video>
+      </div>
+      <div class="shell hero-copy">
+        <p class="eyebrow">Photography &amp; films in Madurai</p>
+        <h1 id="hero-title">Moments that <em>stay with you.</em></h1>
+        <p>Wedding stories, candid portraits and event films by Twinkle Momentz Photography.</p>
+        <div class="actions">
+          <a class="button" href="pricing.html">Explore wedding packages</a>
+          <a class="text-link" href="#work">View portfolio</a>
         </div>
-        <figure class="hero-photo">
-          <img src="assets/portrait.webp" srcset="assets/portrait-small.webp 480w, assets/portrait.webp 960w" sizes="(max-width: 48rem) 92vw, 38vw" width="960" height="1200" fetchpriority="high" alt="Portrait of a couple in white leaning forehead to forehead, photographed by Twinkle Momentz">
-          <figcaption><a href="https://www.instagram.com/twinklemomentz_photography/p/DcK5GXLGFPT/" target="_blank" rel="noopener">From the Twinkle Momentz portfolio</a></figcaption>
-        </figure>
+      </div>
+      <div class="shell hero-controls">
+        <button class="hero-video-toggle" type="button" aria-label="Play background video" hidden>
+          <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 11 7-11 7Z"/></svg>
+          <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+        </button>
       </div>
     </section>
 
