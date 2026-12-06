@@ -206,7 +206,7 @@ button, input, select, textarea { font: inherit; }
   .hero::after { display: none; }
   .hero-copy { align-self: end; padding-block: .75rem 1rem; text-align: right; }
   .hero-copy > :is(h1, p), .hero .actions .text-link {
-    text-shadow: 0 1px 3px #2b211be6, 0 0 6px #2b211bb3;
+    text-shadow: 0 2px 6px #2b211bf5, 0 1px 14px #2b211bdb, 0 3px 22px #2b211ba6;
   }
   @supports (paint-order: stroke fill) {
     .hero-copy > :is(h1, p), .hero .actions .text-link {
