@@ -58,7 +58,7 @@ if (heroVideo) {
   function startBackground() {
     if (!motionAllowed.matches || navigator.connection?.saveData) return;
 
-    heroVideo.src = mobile.matches ? heroVideo.dataset.srcMobile : heroVideo.dataset.src;
+    heroVideo.src = heroVideo.dataset.src;
     heroVideo.muted = true;
     heroVideo.play().catch(() => { heroVideo.hidden = true; });
   }
