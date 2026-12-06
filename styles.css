@@ -154,7 +154,6 @@ button, input, select, textarea { font: inherit; }
 
 .location { border-top: 1px solid var(--line); }
 .location-grid { align-items: center; }
-.map-note { margin-top: .65rem; font-size: .875rem; }
 .location iframe { display: block; width: 100%; height: clamp(17rem, 31vw, 24rem); border: 1px solid var(--line); border-radius: .4rem; background: var(--sand); }
 
 .pricing-intro { padding-block: clamp(2.1rem, 4.4vw, 3.55rem) clamp(1.65rem, 3.3vw, 2.5rem); }
